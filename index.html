@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ÜBER® — Creative Production Studio, Helsinki</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- WebGL canvas -->
+<canvas id="scene"></canvas>
+
+<!-- atmosphere -->
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<!-- chrome -->
+<header class="chrome chrome-top">
+  <div class="brand">
+    <a class="wordmark" href="#">ÜBER<sup>®</sup></a>
+    <span class="brand-sub mono">CREATIVE PRODUCTION STUDIO<br>HELSINKI — EST. 2013</span>
+  </div>
+  <nav class="nav mono">
+    <a href="#" class="active">WORK <i>◉</i></a>
+    <a href="#">STUDIO</a>
+    <a href="#">JOURNAL</a>
+    <a href="#">CONTACT</a>
+  </nav>
+</header>
+
+<footer class="chrome chrome-bottom">
+  <div class="hint mono">
+    <span><span class="pulse">◉</span> RAAHAA — DRAG / SCROLL <span id="rec">● REC</span></span>
+    <span class="coords" id="coords">TC 00:00:00:00 — 25MM</span>
+  </div>
+  <div class="meta mono">
+    <span>84 WORKS · 2013—2026</span>
+    <span id="sun">☀ HEL --:-- — SUN +0.0° · 60.17°N</span>
+  </div>
+</footer>
+
+<!-- hover tooltip -->
+<div id="tip" class="mono"><span class="tip-idx"></span><span class="tip-text"></span></div>
+
+<!-- transition flash -->
+<div id="flash"></div>
+
+<!-- production slate (click transition) -->
+<div id="slate" aria-hidden="true">
+  <div class="slate-inner">
+    <div class="clapper">
+      <div class="stripes top" id="clapTop"></div>
+      <div class="stripes"></div>
+    </div>
+    <div class="slate-row mono"><span>ÜBER PROD.</span><span>◉ HELSINKI</span><span class="slate-rec">● REC</span></div>
+    <div class="slate-big mono">
+      <div><label>ROLL</label><b id="sRoll">01</b></div>
+      <div><label>SCENE</label><b id="sScene">01</b></div>
+      <div><label>TAKE</label><b id="sTake">01</b></div>
+    </div>
+    <h2 id="sTitle">—</h2>
+    <div class="slate-row mono"><span>DIR. ÜBER CREATIVE</span><span>CAM A — 24FPS</span><span id="sTc">TC 00:00:00:00</span></div>
+  </div>
+  <div class="clap-flash" id="clapFlash"></div>
+</div>
+
+<!-- project detail -->
+<section id="detail" aria-hidden="true">
+  <div class="detail-inner">
+    <div class="detail-bar mono">
+      <button id="backBtn"><span>◉</span> TAKAISIN — INDEX</button>
+      <span id="dIdx">PROJECT 01/20</span>
+    </div>
+    <div class="detail-hero"><img id="dHero" alt=""></div>
+    <h1 id="dTitle">PROJECT TITLE</h1>
+    <div class="detail-meta mono">
+      <div><span class="m-label">CLIENT</span><span id="dClient">—</span></div>
+      <div><span class="m-label">YEAR</span><span id="dYear">—</span></div>
+      <div><span class="m-label">DISCIPLINE</span><span id="dCat">—</span></div>
+      <div><span class="m-label">LOCATION</span><span>HELSINKI, FI</span></div>
+    </div>
+    <div class="detail-body">
+      <p id="dDesc" class="lead"></p>
+      <p class="boiler">Produced end-to-end at ÜBER's Helsinki studio — from creative direction and production design through shoot, edit, grade and finishing. Built by a compact senior team, finished with obsessive attention to craft.</p>
+    </div>
+    <button id="nextBtn" class="mono">NEXT PROJECT <span>→</span></button>
+    <div class="detail-foot mono"><span>ÜBER® — CREATIVE PRODUCTION</span><span>✦ HELSINKI</span></div>
+  </div>
+</section>
+
+<!-- loader -->
+<div id="loader">
+  <div class="loader-mark">ÜBER<sup>®</sup></div>
+  <div class="loader-row mono">
+    <span>LOADING INDEX</span>
+    <span id="loadPct">000%</span>
+  </div>
+  <div class="loader-bar"><div id="loadFill"></div></div>
+  <div class="loader-foot mono">◉ CREATIVE PRODUCTION STUDIO — HELSINKI</div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
